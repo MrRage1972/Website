@@ -98,17 +98,18 @@
       <div class="section-label">Stay in the Loop</div>
       <h2>Join the <span class="gold-text">Launch List</span></h2>
       <div class="gold-line"></div>
-      <p>MySecretary: Voice to action is live on the App Store. Join the list to be first to hear about new features, upcoming MySuite apps, and member-only founder pricing.</p>
+      <p>MySecretary: Voice to action is live on the App Store. Join the list to be first to hear about new features, upcoming MySuite apps, and product announcements.</p>
       <form class="signup-form" onsubmit="handleSignup(event)">
         <input type="hidden" name="_subject" value="New Launch List Signup — RNV-TECH" />
-        <input type="email" id="email-input" name="email" placeholder="Enter your executive email..." required />
-        <button type="submit" class="btn btn-gold">Join Now</button>
+        <input type="email" id="email-input" name="email" aria-label="Email address for product updates" autocomplete="email" placeholder="Your email address" required />
+        <button type="submit" class="btn btn-gold">Subscribe</button>
+<label style="display:block;flex-basis:100%;font-size:.9rem"><input type="checkbox" name="marketing_consent" value="yes" required> I agree to receive product updates by email. I can unsubscribe by contacting support@rnv-tech.com. See our <a href="website-privacy.html" style="color:inherit;text-decoration:underline">Website Privacy Policy</a>.</label>
       </form>
       <div class="launch-perks">
         <div class="perk">Product News</div>
-        <div class="perk">Founder Pricing</div>
+        <div class="perk">Product Announcements</div>
         <div class="perk">First Access to MySuite</div>
-        <div class="perk">No spam. Ever.</div>
+        <div class="perk">Optional email updates</div>
       </div>
     </div>
   </div>
@@ -180,7 +181,8 @@
             <label class="form-label" for="contact-message">Message</label>
             <textarea id="contact-message" name="message" class="form-input" placeholder="Tell us what's on your mind..." required></textarea>
           </div>
-          <button type="submit" class="btn btn-gold" style="width:100%;">Send Message</button>
+          <p style="font-size:.9rem">We use your details to respond to your inquiry via Formspree. See our <a href="website-privacy.html" style="text-decoration:underline;color:inherit">Website Privacy Policy</a>. Please do not include passwords or sensitive information.</p>
+<button type="submit" class="btn btn-gold" style="width:100%;">Send Message</button>
         </form>
       </div>
     </div>
@@ -219,13 +221,13 @@
           <h2>Company</h2>
           <a href="founder.html">Leadership</a>
           <a href="contact.html">Contact</a>
-          <a href="privacy-terms.html">Privacy &amp; Terms</a>
+          <a href="privacy-terms.html">Legal Center</a>
         </div>
       </div>
     </div>
     <div class="c-footer-base">
       <span>© 2026 RNV-TECH LLC. All rights reserved.</span>
-      <a href="privacy-terms.html">Privacy &amp; Terms</a>
+      <a href="privacy-terms.html">Legal Center</a>
     </div>
   </div>
 </footer>
