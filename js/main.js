@@ -16,14 +16,18 @@ if (navbar) {
 function toggleMenu() {
   const menu      = document.getElementById('mobile-menu');
   const hamburger = document.getElementById('hamburger');
+  if (!menu || !hamburger) return;
   const isOpen    = menu.classList.contains('is-open');
   menu.classList.toggle('is-open', !isOpen);
   hamburger.classList.toggle('is-open', !isOpen);
+  hamburger.setAttribute('aria-expanded', String(!isOpen));
   menu.style.display = isOpen ? '' : 'flex';
 }
 
 const hamburger = document.getElementById('hamburger');
 if (hamburger) {
+  hamburger.setAttribute('aria-expanded', 'false');
+  hamburger.setAttribute('aria-controls', 'mobile-menu');
   hamburger.addEventListener('click', toggleMenu);
   document.querySelectorAll('#mobile-menu a').forEach(link => {
     link.addEventListener('click', toggleMenu);
@@ -36,18 +40,19 @@ window.addEventListener('resize', () => {
     const menu      = document.getElementById('mobile-menu');
     const hamburger = document.getElementById('hamburger');
     if (menu)      { menu.classList.remove('is-open'); menu.style.display = ''; }
-    if (hamburger) { hamburger.classList.remove('is-open'); }
+    if (hamburger) { hamburger.classList.remove('is-open'); hamburger.setAttribute('aria-expanded', 'false'); }
   }
 });
 
 // Scroll reveal
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) entry.target.classList.add('visible');
-  });
-}, { threshold: 0.1 });
-
-document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+} else {
+  document.querySelectorAll('.fade-in').forEach(el => el.classList.add('visible'));
+}
 
 // Generic Formspree submit
 async function submitToFormspree(formId, formData, btn, successText, onSuccess) {
@@ -107,6 +112,7 @@ function handleContact(e) {
   if (!root.classList.contains('rnv-load')) { if (loader) loader.remove(); return; }
   if (!loader) { root.classList.remove('rnv-load'); return; }
 
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { root.classList.remove('rnv-load'); loader.remove(); return; }
   const TOTAL = 5400; // full sequence + overlay fade
   let timer = setTimeout(finish, TOTAL);
 
@@ -121,6 +127,6 @@ function handleContact(e) {
     loader.classList.add('rnvl-skip-out');
     setTimeout(finish, 700);
   }
-  document.getElementById('rnvl-skip').addEventListener('click', skip);
+  document.getElementById('rnvl-skip')?.addEventListener('click', skip);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') skip(); });
 })();
