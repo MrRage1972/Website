@@ -1,10 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="referrer" content="no-referrer">
-  <meta name="robots" content="noindex,nofollow">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
   <title>Reset Password · MySecretary</title>
   <style>
     :root {
@@ -61,16 +60,16 @@
     </div>
 
     <!-- Loading / invalid state -->
-    <div id="status" class="msg" role="status" aria-live="polite">Checking your reset link…</div>
+    <div id="status" class="msg">Checking your reset link…</div>
 
     <!-- Reset form (hidden until a valid recovery session is detected) -->
     <form id="form" class="hidden" onsubmit="submitNewPassword(event)">
       <label for="pw">New password</label>
-      <input id="pw" required type="password" autocomplete="new-password" placeholder="At least 6 characters" />
+      <input id="pw" type="password" autocomplete="new-password" placeholder="At least 6 characters" />
       <label for="pw2">Confirm new password</label>
-      <input id="pw2" required type="password" autocomplete="new-password" placeholder="Re-enter password" />
+      <input id="pw2" type="password" autocomplete="new-password" placeholder="Re-enter password" />
       <button id="submit" type="submit">Update Password</button>
-      <div id="formMsg" class="msg" role="status" aria-live="polite"></div>
+      <div id="formMsg" class="msg"></div>
     </form>
 
     <!-- Success state -->
@@ -93,7 +92,7 @@
     const SUPABASE_ANON_KEY = "sb_publishable_C7wBiZlIooUYkY1Qz2OTRg_UIXL-DdQ";
     // ─────────────────────────────────────────────────────────────────────────
 
-    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
     const $ = (id) => document.getElementById(id);
     let ready = false;
 
@@ -113,37 +112,35 @@
       $("formMsg").textContent = text;
     }
 
-    // Only allow the recovery event, not an unrelated existing session.
+    // The Supabase client auto-parses the recovery token from the URL hash and
+    // emits PASSWORD_RECOVERY. We also poll getSession() as a fallback.
     sb.auth.onAuthStateChange((event, session) => {
-      if (event === "PASSWORD_RECOVERY" && session) showForm();
-      if (event === "SIGNED_OUT") {
-        ready = false;
-        $("form").classList.add("hidden");
-      }
+      if (event === "PASSWORD_RECOVERY" || session) showForm();
     });
-    setTimeout(() => {
-      if (!ready) showInvalid("This reset link is invalid or has expired. Please request a new link from the app.");
-    }, 10000);
+
+    window.addEventListener("load", async () => {
+      const { data } = await sb.auth.getSession();
+      if (data.session) { showForm(); return; }
+      setTimeout(async () => {
+        const { data } = await sb.auth.getSession();
+        if (data.session) showForm();
+        else showInvalid("This reset link is invalid or has expired. Please request a new link from the app.");
+      }, 1200);
+    });
 
     async function submitNewPassword(e) {
       e.preventDefault();
-      if (!ready || $("submit").disabled) return;
       const pw = $("pw").value, pw2 = $("pw2").value;
       if (pw.length < 6) { formMsg("Password must be at least 6 characters.", true); return; }
       if (pw !== pw2)    { formMsg("Passwords don't match.", true); return; }
       $("submit").disabled = true;
       formMsg("Updating…", false);
-      try {
-        const { error } = await sb.auth.updateUser({ password: pw });
-        if (error) { formMsg("Unable to update password. Check the password requirements or request a new recovery link.", true); $("submit").disabled = false; return; }
-      } catch (_) { formMsg("Connection error. Please try again.", true); $("submit").disabled = false; return; }
-      ready = false;
-      $("pw").value = $("pw2").value = "";
-      try { await sb.auth.signOut({ scope: "local" }); } catch (_) {}
+      const { error } = await sb.auth.updateUser({ password: pw });
+      if (error) { formMsg(error.message, true); $("submit").disabled = false; return; }
       $("form").classList.add("hidden");
       $("done").classList.remove("hidden");
     }
   </script>
-
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a533929b5371492bbb993cb2571a2a96"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

@@ -14,3 +14,9 @@
 - All 12 HTML pages passed static relative-link, anchor, duplicate-ID and JSON-LD parsing checks.
 - Browser rendering and Formspree delivery are not verified. Local clone attempt could not resolve github.com in the execution environment.
 - Draft PR is for review only. Before any merge, retain the currently applicable MySecretary legal text at its existing URL and exclude untested recovery changes; finalize website privacy disclosures and confirm deployment configuration.
+
+## Release scope correction
+
+- Restored original production password recovery file byte-for-byte; recovery hardening remains available in earlier development history and must be tested separately.
+- Restored previously published MySecretary policy and terms text at existing anchors, with contextual notice. Draft replacements remain non-effective.
+- Corporate privacy documents still require final verification; no merge authorized.
