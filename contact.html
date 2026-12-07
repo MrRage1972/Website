@@ -86,11 +86,12 @@
       </ol>
     </nav>
     <div class="section-label">Connect</div>
-    <h1>Let's <span class="gold-text">Connect</span></h1>
-    <p>Download the app, join the list for product news, or send us a message directly.</p>
+    <h1>How can we <span class="gold-text">help?</span></h1>
+    <p>Choose the right contact route for your question, project, or privacy request.</p>
   </div>
 </div>
 
+<section aria-label="Contact options"><div class="container"><div class="feature-grid"><article class="feature-card"><h3>Business inquiries</h3><p>Discuss a custom software or AI integration project.</p><a class="btn btn-outline" href="index.html#contact">Project inquiry</a></article><article class="feature-card"><h3>MySecretary support</h3><p>Find setup instructions or ask a product question.</p><a class="btn btn-outline" href="help.html">Help and support</a></article><article class="feature-card"><h3>Privacy and security</h3><p>Request help with personal information or report a security concern.</p><a class="btn btn-outline" href="mailto:support@rnv-tech.com?subject=Privacy%20or%20security%20request">Contact support</a></article></div></div></section>
 <!-- ── LAUNCH LIST ── -->
 <section id="launch">
   <div class="container">
@@ -143,7 +144,7 @@
             <div class="contact-link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg></div>
             <div>
               <div style="font-weight:600;">Join the Launch List</div>
-              <div style="font-size:0.8rem;color:var(--gray-4);">Product news and founder pricing on what's next</div>
+              <div style="font-size:0.8rem;color:var(--gray-4);">Optional product news and announcements</div>
             </div>
           </a>
           <a href="https://www.instagram.com/rnv_tech" target="_blank" rel="noopener" class="contact-link">
@@ -178,6 +179,9 @@
             <input type="email" id="contact-email" name="email" class="form-input" placeholder="your@email.com" required />
           </div>
           <div class="form-group">
+            <label class="form-label" for="contact-topic">Topic</label>
+            <select id="contact-topic" name="topic" class="form-input" required><option value="">Choose a topic</option><option>Product support</option><option>Business inquiry</option><option>Privacy or security</option><option>General inquiry</option></select>
+          </div><div class="form-group">
             <label class="form-label" for="contact-message">Message</label>
             <textarea id="contact-message" name="message" class="form-input" placeholder="Tell us what's on your mind..." required></textarea>
           </div>
