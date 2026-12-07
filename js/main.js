@@ -1,7 +1,6 @@
 // © 2026 RNV-TECH LLC. All rights reserved. Unauthorized copying or distribution prohibited.
 
 // ── CONFIG: replace with your Formspree form IDs from formspree.io ──
-const FORMSPREE_SIGNUP  = 'xeedkoyl';
 const FORMSPREE_CONTACT = 'xeedkoyl';
 
 // Navbar scroll effect
@@ -57,10 +56,15 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
 // Generic Formspree submit
 async function submitToFormspree(formId, formData, btn, successText, onSuccess) {
   const orig  = btn.dataset.origText;
+  const form = btn.closest('form');
+  let status = form?.querySelector('[data-form-status]');
+  if (!status && form) { status = document.createElement('p'); status.dataset.formStatus = ''; status.setAttribute('role', 'status'); status.setAttribute('aria-live', 'polite'); form.append(status); }
+  const announce = (message) => { if (status) status.textContent = message; };
   const reset = () => { btn.textContent = orig; btn.style.background = ''; btn.disabled = false; };
 
   btn.disabled = true;
   btn.textContent = 'Sending…';
+  announce('Sending your message.');
   btn.style.background = '';
 
   try {
@@ -70,6 +74,7 @@ async function submitToFormspree(formId, formData, btn, successText, onSuccess) 
     });
     if (res.ok) {
       btn.textContent = successText;
+      announce('Your message was accepted by the form service.');
       btn.style.background = 'linear-gradient(135deg, #2a7a3a, #3aa34a)';
       if (onSuccess) onSuccess();
       setTimeout(reset, 4000);
@@ -77,23 +82,16 @@ async function submitToFormspree(formId, formData, btn, successText, onSuccess) 
       let msg = 'Error — please try again';
       try { const body = await res.json(); if (body.errors?.length) msg = body.errors[0].message; } catch (_) {}
       btn.textContent = msg;
+      announce('Your message could not be sent. Please try again or email support.');
       btn.style.background = 'linear-gradient(135deg, #7a2a2a, #a33a3a)';
       setTimeout(reset, 4000);
     }
   } catch (_) {
     btn.textContent = 'Network error — try again';
+    announce('Network error. Please try again or email support.');
     btn.style.background = 'linear-gradient(135deg, #7a2a2a, #a33a3a)';
     setTimeout(reset, 4000);
   }
-}
-
-// Launch list signup
-function handleSignup(e) {
-  e.preventDefault();
-  const btn = e.target.querySelector('button[type="submit"]');
-  if (btn.disabled) return;
-  if (!btn.dataset.origText) btn.dataset.origText = btn.textContent;
-  submitToFormspree(FORMSPREE_SIGNUP, new FormData(e.target), btn, "You're on the list! ✓", () => e.target.reset());
 }
 
 // Contact form
