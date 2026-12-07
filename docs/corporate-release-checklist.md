@@ -7,3 +7,10 @@
 - Finalize website policy and cookie disclosures based on actual practices and legal review.
 - Keep MySecretary backend remediation separate; retain existing recovery access and do not deploy untested recovery changes as part of the corporate release.
 - Verify production branch protection and deployment configuration, and obtain owner release authorization before merging.
+
+## Latest validation
+
+- Odin's Eye artwork present, 251344 bytes; homepage image and Founder anchor verified.
+- All 12 HTML pages passed static relative-link, anchor, duplicate-ID and JSON-LD parsing checks.
+- Browser rendering and Formspree delivery are not verified. Local clone attempt could not resolve github.com in the execution environment.
+- Draft PR is for review only. Before any merge, retain the currently applicable MySecretary legal text at its existing URL and exclude untested recovery changes; finalize website privacy disclosures and confirm deployment configuration.
