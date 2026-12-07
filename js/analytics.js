@@ -1,6 +1,8 @@
 // Only collect analytics on the production HTTPS website.
 (function () {
   if (location.protocol !== 'https:' || !['rnv-tech.com', 'www.rnv-tech.com'].includes(location.hostname)) return;
+  // Respect supported browser privacy preferences before loading optional analytics.
+  if (navigator.globalPrivacyControl === true || ['1', 'yes'].includes(String(navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack).toLowerCase())) return;
   const script = document.createElement('script');
   script.type = 'module';
   script.src = 'https://static.cloudflareinsights.com/beacon.min.js';
