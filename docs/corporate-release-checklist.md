@@ -28,3 +28,10 @@
 - Separate launch-list endpoint disabled; archive remains enabled. Prior production JavaScript used contact endpoint for signup, so signup cessation requires publishing revised site.
 - Support mailbox received a project inquiry from the live site at 09:05 UTC; baseline delivery confirmed. Redesigned forms still need testing.
 - Outstanding: actual retention and deletion procedures, analytics/runtime storage, desktop/mobile testing, legal review and explicit merge approval.
+
+## Visual preview and analytics
+
+- Owner-provided local Chrome screenshots show homepage and Odin's Eye teaser rendering at desktop and emulated iPhone 16 Pro Max (440 × 956). No visible clipping or overflow in those views; other pages and interactions not yet verified.
+- Console screenshot shows Cloudflare analytics CORS failure from file:// null origin, and associated failed POST. Separate issue indicator not inspected.
+- Corporate pages and legacy help page now use an HTTPS production-host allowlist loader. Local file and localhost previews do not initialize it. Production analytics delivery requires post-release verification. Original reset page remains unchanged.
+- Remaining: browser interaction checks, redesigned contact form testing, retention implementation and final legal review, explicit release authorization.
