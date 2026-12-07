@@ -12,3 +12,7 @@ Use a local preview of the latest branch. Use only synthetic test content and an
 8. Keyboard navigation and status announcements: verify in browser.
 
 No live test submitted by assistant. Production release still gated on owner approval and privacy review.
+
+## Isolated Chromium verification — 2026-12-07
+
+Reconstructed index.html, contact.html, js/main.js, js/analytics.js from owner ZIP plus development changes; all four Git blob hashes matched branch. Direct file navigation blocked by environment. Tested exact extracted form markup and exact main.js in isolated Chromium using mocked fetch, accelerated timeout and retry timers. Both forms passed required-field validation, malformed email rejection, simulated success and reset, provider rejection, network failure, abort and retained inputs. Four mocked POSTs per form targeted expected endpoint; no uncaught page errors. No external requests or live submissions. Full-page integration, actual provider delivery, no-JS fallback, keyboard/assistive technology and production analytics still require verification.
