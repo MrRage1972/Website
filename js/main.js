@@ -67,9 +67,11 @@ async function submitToFormspree(formId, formData, btn, successText, onSuccess) 
   announce('Sending your message.');
   btn.style.background = '';
 
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 20000);
   try {
     const res = await fetch('https://formspree.io/f/' + formId, {
-      method: 'POST', body: formData,
+      method: 'POST', body: formData, signal: controller.signal,
       headers: { 'Accept': 'application/json' }
     });
     if (res.ok) {
@@ -91,6 +93,8 @@ async function submitToFormspree(formId, formData, btn, successText, onSuccess) 
     announce('Network error. Please try again or email support.');
     btn.style.background = 'linear-gradient(135deg, #7a2a2a, #a33a3a)';
     setTimeout(reset, 4000);
+  } finally {
+    clearTimeout(timeout);
   }
 }
 
@@ -98,7 +102,7 @@ async function submitToFormspree(formId, formData, btn, successText, onSuccess) 
 function handleContact(e) {
   e.preventDefault();
   const btn = e.target.querySelector('button[type="submit"]');
-  if (btn.disabled) return;
+  if (!btn || btn.disabled) return;
   if (!btn.dataset.origText) btn.dataset.origText = btn.textContent;
   submitToFormspree(FORMSPREE_CONTACT, new FormData(e.target), btn, 'Message Sent! ✓', () => e.target.reset());
 }
