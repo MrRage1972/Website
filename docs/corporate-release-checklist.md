@@ -20,3 +20,11 @@
 - Restored original production password recovery file byte-for-byte; recovery hardening remains available in earlier development history and must be tested separately.
 - Restored previously published MySecretary policy and terms text at existing anchors, with contextual notice. Draft replacements remain non-effective.
 - Corporate privacy documents still require final verification; no merge authorized.
+
+## Owner-assisted verification — 2026-12-07
+
+- GitHub Pages: main branch, root directory, custom domain rnv-tech.com, DNS check successful, HTTPS enforcement enabled (owner screenshots).
+- Formspree contact: enabled, archive enabled, Formshield enabled, CAPTCHA disabled, HTTP API disabled; workflow sends to support mailbox; email validation required (owner screenshots).
+- Separate launch-list endpoint disabled; archive remains enabled. Prior production JavaScript used contact endpoint for signup, so signup cessation requires publishing revised site.
+- Support mailbox received a project inquiry from the live site at 09:05 UTC; baseline delivery confirmed. Redesigned forms still need testing.
+- Outstanding: actual retention and deletion procedures, analytics/runtime storage, desktop/mobile testing, legal review and explicit merge approval.
