@@ -35,3 +35,17 @@
 - Console screenshot shows Cloudflare analytics CORS failure from file:// null origin, and associated failed POST. Separate issue indicator not inspected.
 - Corporate pages and legacy help page now use an HTTPS production-host allowlist loader. Local file and localhost previews do not initialize it. Production analytics delivery requires post-release verification. Original reset page remains unchanged.
 - Remaining: browser interaction checks, redesigned contact form testing, retention implementation and final legal review, explicit release authorization.
+
+## Consolidated release decision — 2026-12-07
+
+Status: HOLD. PR #30 open=true, draft=true, merged=false. Recovery page blob matches production=true. Merge compatibility and branch protection not established.
+
+Completed evidence: homepage and teaser screenshots at two viewport sizes; existing production form delivery; hosting and HTTPS configuration; isolated mocked form tests as recorded in contact-form-tests.md; privacy-signal source guards. These are not full-site or live provider acceptance tests.
+
+Pre-release gates:
+1. Owner-assisted local HTTPS or localhost preview of current branch; verify both forms using synthetic content and an owner-controlled email, confirm receipt in support inbox. Verify no-JS fallback, keyboard navigation, mobile menu, reduced motion and browser console. Do not send live submissions without authorization.
+2. Resolve Formspree historical deletion, archive and backup uncertainty; confirm mailbox retention workflow. See website-retention-procedure.md. Do not promise guaranteed deletion deadlines.
+3. Finalize public website privacy, cookie and legal-center wording following legal review; preserve existing product legal terms and reset access. Do not expose preliminary drafts as effective policies.
+4. Verify full diff, branch protection, merge compatibility, deployment and rollback readiness. Obtain explicit owner release authorization before marking PR ready or merging.
+
+Post-release only: confirm HTTPS live pages, form delivery, analytics behavior with privacy signals, and smoke tests; if serious regressions arise, prepare rollback to prior production revision for owner approval. No production changes authorized by this checklist.
