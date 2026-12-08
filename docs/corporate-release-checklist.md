@@ -49,3 +49,9 @@ Pre-release gates:
 4. Verify full diff, branch protection, merge compatibility, deployment and rollback readiness. Obtain explicit owner release authorization before marking PR ready or merging.
 
 Post-release only: confirm HTTPS live pages, form delivery, analytics behavior with privacy signals, and smoke tests; if serious regressions arise, prepare rollback to prior production revision for owner approval. No production changes authorized by this checklist.
+
+## Accessibility source remediation and live form evidence — 2026-12-07
+
+- Both redesigned forms delivered owner-submitted test notifications to the support mailbox (see contact-form-tests.md). No further routine live submissions needed until deployment smoke test.
+- Added keyboard skip links and focusable main landmarks on ten shared-navigation pages, main landmark on legacy Help, menu expanded state and dynamic label, Escape-to-close with focus return, and explicit focus-visible CSS. Help privacy link now points to preserved published policy instead of draft. Reset remains excluded.
+- Source remediation only; keyboard, screen reader, visual contrast and post-change layout verification remain outstanding. Final release authorization remains required; legal and provider retention questions remain open.

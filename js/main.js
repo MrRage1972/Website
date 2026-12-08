@@ -20,6 +20,7 @@ function toggleMenu() {
   menu.classList.toggle('is-open', !isOpen);
   hamburger.classList.toggle('is-open', !isOpen);
   hamburger.setAttribute('aria-expanded', String(!isOpen));
+  hamburger.setAttribute('aria-label', isOpen ? 'Open menu' : 'Close menu');
   menu.style.display = isOpen ? '' : 'flex';
 }
 
@@ -28,6 +29,12 @@ if (hamburger) {
   hamburger.setAttribute('aria-expanded', 'false');
   hamburger.setAttribute('aria-controls', 'mobile-menu');
   hamburger.addEventListener('click', toggleMenu);
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && hamburger.getAttribute('aria-expanded') === 'true') {
+      toggleMenu();
+      hamburger.focus();
+    }
+  });
   document.querySelectorAll('#mobile-menu a').forEach(link => {
     link.addEventListener('click', toggleMenu);
   });
@@ -39,7 +46,7 @@ window.addEventListener('resize', () => {
     const menu      = document.getElementById('mobile-menu');
     const hamburger = document.getElementById('hamburger');
     if (menu)      { menu.classList.remove('is-open'); menu.style.display = ''; }
-    if (hamburger) { hamburger.classList.remove('is-open'); hamburger.setAttribute('aria-expanded', 'false'); }
+    if (hamburger) { hamburger.classList.remove('is-open'); hamburger.setAttribute('aria-expanded', 'false'); hamburger.setAttribute('aria-label', 'Open menu'); }
   }
 });
 
