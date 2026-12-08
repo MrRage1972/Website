@@ -20,3 +20,7 @@ Reconstructed index.html, contact.html, js/main.js, js/analytics.js from owner Z
 ## Owner-assisted live homepage test — 2026-12-07 Pacific
 
 Owner reported successful redesigned homepage submission. Support mailbox search returned a new Formspree notification titled New Project Inquiry — RNV-TECH Website at 2026-12-08 03:00:48 UTC (December 7 7:00:48 PM PST), with null origin consistent with local preview. Exact test message was not visible in search preview and keyword search returned no match; notification is consistent with the reported test, but exact payload not independently verified. Dedicated contact page delivery remains pending. No assistant-generated live submission.
+
+## Dedicated contact page live test — 2026-12-07 Pacific
+
+Owner confirmed submission from dedicated contact page. Support mailbox search returned New Contact Message — RNV-TECH Website at 2026-12-08T03:06:40Z (December 7, 7:06 PM PST), with Business inquiry topic and null origin consistent with local preview. Both distinct redesigned form subjects now have matching owner-assisted submission and mailbox delivery evidence. Exact latest message body not independently checked. Full accessibility, no-JS fallback and production-domain behavior remain unverified.
