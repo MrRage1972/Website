@@ -1,7 +1,7 @@
 /* © 2026 RNV-TECH LLC. All rights reserved. Unauthorized copying or distribution prohibited. */
 
 /* Corporate light theme for the pages still built on style.css
-   (mysecretary.html, contact.html, privacy-terms.html).
+   (contact.html, privacy-terms.html).
    Load order: style.css, corporate.css, then this file.
    It re-points style.css's colour variables and overrides the values
    style.css hard-codes for a dark background. */
